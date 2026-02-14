@@ -1,0 +1,192 @@
+:root {
+    --bg-color: #fffafb; /* Blanco almendrado muy suave */
+    --text-color: #4a3f41; /* Marrón chocolate muy suave (menos agresivo que el negro) */
+    --accent-color: #ffb3c1; /* Rosa pastel romántico */
+    --deep-pink: #fb6f92; /* Rosa para detalles que resaltan */
+    --soft-cream: #ffffff;
+    --shadow-color: rgba(251, 111, 146, 0.1);
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+}
+
+/* PORTADA ESTILO REVISTA */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)), 
+                url('portada.jpg'); /* Tu foto favorita aquí */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(255,179,193,0.1) 0%, rgba(255,250,251,0.4) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    padding: 40px;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+/* SECCIÓN CARTA DELICADA */
+.letter-section {
+    max-width: 650px;
+    margin: 100px auto;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+}
+
+/* Decoración de flores o esquinas (opcional con bordes) */
+.letter-section::before {
+    content: "✿";
+    color: var(--accent-color);
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.letter-content {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    line-height: 2;
+    color: #5a4b4f;
+    font-style: italic;
+}
+
+.divider {
+    width: 40px;
+    height: 1px;
+    background: var(--accent-color);
+    margin: 30px auto;
+}
+
+/* GALERÍA DE 3 FOTOS (ESTILO INSTAGRAM/POLAROID) */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    padding: 0 10%;
+    margin-bottom: 120px;
+}
+
+.photo-card {
+    background: var(--soft-cream);
+    padding: 15px 15px 45px 15px;
+    box-shadow: 10px 10px 30px var(--shadow-color);
+    border-radius: 2px;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.photo-card:hover { 
+    transform: scale(1.03);
+    box-shadow: 15px 15px 40px rgba(251, 111, 146, 0.2);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    filter: sepia(10%) brightness(105%); /* Toque vintage suave */
+}
+
+.photo-card p {
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--deep-pink);
+    letter-spacing: 1px;
+}
+
+/* CIERRE Y BOTÓN "COQUETTE" */
+.footer {
+    background-color: #fff1f3;
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.btn-surprise {
+    background-color: var(--deep-pink);
+    color: white;
+    padding: 16px 45px;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(251, 111, 146, 0.4);
+}
+
+.btn-surprise:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(251, 111, 146, 0.5);
+}
+
+#mensaje-final {
+    margin-top: 50px;
+    display: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--deep-pink);
+    font-style: italic;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-8px);}
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .gallery { padding: 0 5%; }
+    .hero-content { padding: 25px; width: 85%; }
+}
